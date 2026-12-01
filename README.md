@@ -1,5 +1,7 @@
 # codingame-challenges
 
+<img src="codingame-logo.png" alt="CodinGame logo" width="120">
+
 A collection of my solutions and experiments on [CodinGame](https://www.codingame.com/), covering regular programming puzzles, optimization problems, code golf, multiplayer bots, and AI challenges.
 
 My CodinGame profile: [Yasseruvski](https://www.codingame.com/profile/0d647d25cf7b35872d8e9f607f6af1ef330961).
