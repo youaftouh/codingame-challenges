@@ -1,6 +1,17 @@
 #define UNIT_TEST
-#include "../solution.cpp"
+#ifndef BOT_SOURCE
+#define BOT_SOURCE "../solution.cpp"
+#endif
+#include BOT_SOURCE
 #include <cassert>
+#include <type_traits>
+template<class T,class=void> struct HasRootIndex:std::false_type{};
+template<class T> struct HasRootIndex<T,std::void_t<decltype(std::declval<T>().rootIndex)>>:std::true_type{};
+template<class T> int rootOf(T& search){if constexpr(HasRootIndex<T>::value)return search.rootIndex;else return 0;}
+template<class T> void checkedPlay(T& s,int move){
+ if constexpr(std::is_same_v<decltype(s.play(move)),int>){int result=s.play(move);assert(result==s.result());}
+ else s.play(move);
+}
 int exact(State s){
  int outcome=s.result();if(outcome>=0)return outcome;
  int moves[81],n=s.moves(moves);bool draw=false;
@@ -19,7 +30,7 @@ int main(){
  w.won[1]=24;assert(w.result()==2);
  for(int game=0;game<1000;game++){
   State a;int turns=0;
-  while(a.result()<0){int count=a.moves(moves);assert(count>0);a.play(moves[random32()%count]);assert(++turns<=81);}
+  while(a.result()<0){int count=a.moves(moves);assert(count>0);checkedPlay(a,moves[random32()%count]);assert(++turns<=81);}
  }
  // A forced immediate macro win must be chosen, and survive tree reuse.
  State tactical;tactical.won[0]=3;tactical.closed=3;
@@ -38,9 +49,9 @@ int main(){
   }
   if(late.result()>=0)continue;
   Search proof;int m=proof.choose(late,100);
-  assert(proof.tree[0].solved==exact(late));
+  assert(proof.tree[rootOf(proof)].solved==exact(late));
   State next=late;next.play(m);assert(exact(next)==exact(late));
-  assert(proof.advance(m));assert(proof.tree[0].solved==exact(next));
+  assert(proof.advance(m));assert(proof.tree[rootOf(proof)].solved==exact(next));
  }
  cerr<<"Rules checks and 1000 random games passed\n";
 }

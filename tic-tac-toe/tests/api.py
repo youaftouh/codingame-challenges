@@ -42,7 +42,7 @@ path = ROOT / 'records' / (a.name + '.json')
 path.write_text(json.dumps(data, indent=2) + '\n')
 if body:
     (ROOT / 'records' / (a.name + '.meta.json')).write_text(json.dumps({
-        'source': str(pathlib.Path(a.source).relative_to(ROOT)),
+        'source': str(pathlib.Path(a.source).resolve().relative_to(ROOT)),
         'sha256': hashlib.sha256(code.encode()).hexdigest(),
         'opponent': a.opponent if a.action == 'test' else None,
         'seed': a.seed, 'replay_game_id': a.replay}, indent=2) + '\n')
